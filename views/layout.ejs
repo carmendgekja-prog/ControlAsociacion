@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%=title%> · Control Asociación</title>
+<link rel="stylesheet" href="/ui.css">
+<script defer src="/icons.js"></script>
+<% if(page==='dashboard'){ %><script defer src="/chart.js"></script><% } %>
+<script defer src="/ui.js"></script></head>
+<body>
+<% const nav=user?.rol==='ADMIN'?[['resumen','layout-dashboard','Resumen'],['miembros','users','Miembros'],['cargos','layers','Cuotas y cargos'],['pagos','wallet','Pagos'],['egresos','arrow-up-right','Egresos'],['corte','clipboard-list','Corte de caja']]:[['cuenta','wallet','Mi cuenta']];
+const now=local(),today=now.slice(0,10), month=today.slice(0,7)
+const brand=include('brand')
+const hidden=include('token')
+if(user){ %>
+<header><%-brand%><button class="soft" id="toggle" aria-label="Menú" aria-expanded="false" aria-controls="sidebar"><i data-lucide="menu"></i></button></header>
+<aside id="sidebar"><%-brand%>
+<nav><small><%=nav.length>1?'Administración':'Portal del socio'%></small>
+<% for(const [url,icon,name] of nav){ %>
+<a href="/<%=url%>" class="<%=title===name||url==='resumen'&&page==='dashboard'||url==='miembros'&&page==='account'||url==='cuenta'?'active':''%>"><i data-lucide="<%=icon%>"></i><%=name%></a>
+<% } %></nav>
+<div class="bottom"><div class="line"><span class="avatar"><%=user.nombre_completo.split(' ').map(n=>n[0]).slice(0,2).join('')%></span><div><strong><%=user.nombre_completo%></strong><p><%=user.rol==='ADMIN'?'Administrador':'Miembro'%></p></div></div>
+<form method="post" action="/salir"><%-hidden%><button class="plain"><i data-lucide="log-out"></i>Cerrar sesión</button></form></div>
+</aside>
+<% } %>
+<main class="<%=user?'':'guest'%>">
+<% if(user){ %><div class="heading"><div><h1><%=title%></h1>
+<% if(page==='dashboard'){ %><p><%=new Intl.DateTimeFormat('es-MX',{dateStyle:'full',timeZone:'America/Mazatlan'}).format(new Date())%></p><% } %></div>
+<% if(page==='dashboard'){ %><div class="line"><a class="btn soft" href="/egresos#nuevo"><i data-lucide="arrow-up-right"></i>Nuevo egreso</a><a class="btn" href="/pagos"><i data-lucide="plus"></i>Registrar pago</a></div><% } %>
+</div><% } %>
+<% if(notice){ %><div class="notice" role="status"><i data-lucide="check-circle"></i><%=notice%></div><% } %>
+<%-include(page,{hidden,now,today,month,brand})%>
+</main></body></html>

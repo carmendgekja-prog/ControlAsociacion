@@ -1,0 +1,3 @@
+<div class="scroll"><table><thead><tr><th>Recibo</th><th>Fecha</th><% if(page==='report'){ %><th>Miembro</th><% } %><th>Concepto</th><th>Método</th><th>Referencia</th><th>Abono</th></tr></thead><tbody>
+<% for(const p of parts){ %><tr><td>#<%=p.id_pago%></td><td><%=stamp(p.fecha_pago)%></td><% if(page==='report'){ %><td><%=p.nombre_completo%></td><% } %><td><%=p.concepto%></td><td><%=p.metodo_pago%></td><td><%=p.referencia||'—'%></td><td><%=mx(p.monto_abonado)%></td></tr><% } %>
+</tbody></table></div>

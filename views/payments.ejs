@@ -1,0 +1,21 @@
+<section class="card"><h2>Registrar pago</h2>
+<form class="grid" action="/pagos"><label>Miembro<select name="socio"><option value="">Todos los miembros</option><%-include('options')%></select></label><button class="soft">Consultar cargos</button></form>
+<% if(selected&&charges.length){ %>
+<form id="payment" action="/pagos" method="post" data-confirm="¿Confirmar este recibo y aplicar los abonos? El registro será definitivo."><%-hidden%>
+<input type="hidden" name="socio" value="<%=selected%>">
+<h3>Distribución del recibo · <%=people.find(p=>p.id_usuario===selected)?.nombre_completo%></h3>
+<p>Deja en blanco los cargos que no vas a pagar.</p>
+<% for(const c of charges){ %>
+<div class="allocation"><div><b>#<%=c.id_cargo%> · <%=c.concepto%></b><p>Saldo <%=mx(c.saldo_pendiente)%></p></div>
+<label>Abono (MXN)<input type="number" inputmode="decimal" name="abono_<%=c.id_cargo%>" placeholder="0.00" min=".01" max="<%=c.saldo_pendiente%>" step=".01"></label><button type="button" class="tiny fill">Liquidar</button></div>
+<% } %>
+<div class="grid">
+<label>Total recibido (MXN)<input type="number" name="total" required min=".01" step=".01"></label>
+<label>Método de pago<select name="metodo"><option>EFECTIVO</option><option>TRANSFERENCIA</option><option>TARJETA</option></select></label>
+<label>Fecha y hora<input type="datetime-local" name="fecha" step="1" value="<%=now%>" required></label>
+<label>Referencia opcional<input name="referencia" maxlength="80"></label></div>
+<div class="between summary"><output aria-live="polite"></output><button>Registrar pago</button></div></form>
+<% }else{ %><p class="summary"><%=selected?'Sin cargos pendientes.':'Selecciona un miembro y consulta sus cargos para distribuir un pago.'%></p><% } %></section>
+<section class="card"><h2>Recibos registrados</h2><div class="scroll"><table><thead><tr><th>Recibo</th><th>Fecha</th><th>Miembro</th><th>Método</th><th>Referencia</th><th>Total</th><th>Registró</th></tr></thead><tbody>
+<% for(const p of payments){ %><tr><td>#<%=p.id_pago%></td><td><%=stamp(p.fecha_pago)%></td><td><a href="/miembros/<%=p.id_usuario%>"><%=p.nombre_completo%></a></td><td><%=p.metodo_pago%></td><td><%=p.referencia||'—'%></td><td><%=mx(p.monto_total_recibido)%></td><td><%=p.responsable%></td></tr><% } %>
+</tbody></table></div></section>

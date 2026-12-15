@@ -1,0 +1,3 @@
+<div class="scroll"><table><thead><tr><th>Folio</th><th>Fecha</th><th>Concepto</th><th>Categoría</th><th>Comprobante</th><th>Registró</th><th>Monto</th></tr></thead><tbody>
+<% for(const e of out){ %><tr data-categoria="<%=e.categoria%>" data-periodo="<%=local(e.fecha_egreso).slice(0,7)%>"><td>#<%=e.id_egreso%></td><td><%=stamp(e.fecha_egreso)%></td><td><%=e.concepto%></td><td><%=e.categoria%></td><td><%=e.comprobante_ref||'—'%></td><td><%=e.responsable%></td><td><%=mx(e.monto)%></td></tr><% } %>
+</tbody></table></div>

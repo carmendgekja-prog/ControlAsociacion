@@ -1,0 +1,24 @@
+<div class="bento">
+<% for(const [key,label,icon,color,url] of [['fondo','Fondo disponible','wallet','navy','corte'],['ingresos','Ingresos históricos','arrow-down-left','green','pagos'],['egresos','Egresos históricos','arrow-up-right','red','egresos'],['deuda','Saldo pendiente','clock','amber','cargos']]){ %>
+<a class="card kpi <%=color%>" href="/<%=url%>"><div class="line"><span class="symbol"><i data-lucide="<%=icon%>"></i></span><%=label%></div><strong><%=mx(stats[key])%></strong></a>
+<% } %>
+<section class="card trend">
+<div class="between"><h2>Flujo de caja</h2><span class="muted">Últimos 6 meses</span></div>
+<div class="legend"><span>Ingresos</span><span>Egresos</span></div>
+<div class="graph"><canvas id="trend" data-months="<%=JSON.stringify(months)%>" aria-label="Ingresos y egresos mensuales en pesos" role="img"></canvas></div>
+</section>
+<section class="card status"><div class="between"><h2>Estado de cargos</h2><a href="/cargos" aria-label="Ver cargos"><i data-lucide="arrow-up-right"></i></a></div>
+<% const values=[+stats.liquidados,+stats.parciales,+stats.pendientes] %>
+<div class="ring"><canvas id="ring" data-values="<%=values%>"></canvas><div><strong><%=values.reduce((a,b)=>a+b)%></strong><p>Cargos</p></div></div>
+<% for(const [i,label] of ['Liquidados','Parciales','Pendientes'].entries()){ %>
+<div class="between key"><span><%=label%></span><b><%=values[i]%></b></div><% } %>
+</section>
+<% for(const incoming of [true,false]){const rows=incoming?payments:out; %>
+<section class="card recent"><div class="between"><h2>Últimos <%=incoming?'pagos':'egresos'%></h2><a href="<%=incoming?'/pagos':'/egresos'%>">Ver todos →</a></div>
+<% if(!rows.length){ %><p>Sin movimientos.</p><% } for(const r of rows){ %>
+<div class="movement"><span class="symbol <%=incoming?'green':'red'%>"><i data-lucide="<%=incoming?'arrow-down-left':'arrow-up-right'%>"></i></span>
+<div><b><%=incoming?r.nombre_completo:r.concepto%></b><p><%=day(local(incoming?r.fecha_pago:r.fecha_egreso).slice(0,10))%> · <%=incoming?r.metodo_pago.toLowerCase():r.categoria%></p></div>
+<strong class="<%=incoming?'plus':'minus'%>"><%=incoming?'+':'−'%><%=mx(incoming?r.monto_total_recibido:r.monto)%></strong></div><% } %>
+</section><% } %>
+<a class="card directory between" href="/miembros"><span class="line"><i data-lucide="users"></i><%=stats.activos%> miembros activos</span>Ver padrón →</a>
+</div>

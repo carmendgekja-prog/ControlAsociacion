@@ -1,0 +1,18 @@
+<details class="card" <%=edit?'open':''%>><summary><%=edit?'Editar miembro':'Registrar miembro'%></summary>
+<form class="grid" action="/miembros" method="post"><%-hidden%>
+<input type="hidden" name="id" value="<%=edit?.id_usuario%>">
+<label>Número de socio<input required maxlength="20" name="numero" value="<%=edit?.numero_socio%>"></label>
+<label>Nombre completo<input required maxlength="120" name="nombre" value="<%=edit?.nombre_completo%>"></label>
+<label>Correo electrónico<input type="email" required maxlength="100" name="correo" value="<%=edit?.correo%>"></label>
+<label>Cuota mensual (MXN)<input required type="number" step=".01" min=".01" name="cuota" value="<%=edit?.cuota_mensual_base%>"></label>
+<% if(!edit){ %><label>Contraseña inicial<input type="password" autocomplete="new-password" required minlength="8" name="clave"></label><% }else{ %><a href="/miembros">Cancelar</a><% } %><button>Guardar miembro</button></form></details>
+<section class="card"><h2>Padrón de miembros</h2><div class="grid filters"><label>Buscar<input type="search" placeholder="Nombre, número o correo"></label>
+<label>Estado<select data-key="estado"><option value="">Todos</option><option>Activo</option><option>Inactivo</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Socio</th><th>Nombre y correo</th><th>Cuota</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+<% for(const p of people){const state=p.activo?'Activo':'Inactivo',uid=p.id_usuario %>
+<tr data-estado="<%=state%>"><td><%=p.numero_socio%></td><td><a href="/miembros/<%=uid%>"><%=p.nombre_completo%></a><p><%=p.correo%></p></td><td><%=mx(p.cuota_mensual_base)%></td><td><span class="badge <%=state%>"><%=state%></span></td>
+<td><div class="line"><a href="/miembros/<%=uid%>">Cuenta</a><a href="/miembros?editar=<%=uid%>">Editar</a>
+<form action="/acceso" method="post" data-confirm="¿Cambiar el acceso de este miembro?"><%-hidden%><input type="hidden" name="id" value="<%=uid%>"><button class="tiny" name="accion" value="estado"><%=p.activo?'Desactivar':'Activar'%></button></form>
+<button type="button" class="tiny" data-reset="<%=uid%>" data-name="<%=p.nombre_completo%>">Restablecer clave</button></div></td></tr>
+<% } %></tbody></table></div></section>
+<dialog><form class="stack" action="/acceso" method="post" data-confirm="¿Reemplazar la contraseña?"><%-hidden%><h2>Nueva contraseña</h2><p id="recipient"></p><input type="hidden" name="id"><label>Contraseña de acceso<input required type="password" minlength="8" autocomplete="new-password" name="clave"></label><div class="line"><button type="button" class="soft" id="cancel">Cancelar</button><button name="accion" value="clave">Guardar</button></div></form></dialog>

@@ -1,0 +1,16 @@
+<div class="two">
+<section class="card"><h2>Cuotas mensuales</h2><p>Se usa la cuota base de cada socio activo. Los cargos existentes se conservan.</p>
+<form method="post" action="/mensuales" class="grid" data-confirm="¿Generar las cuotas de este periodo?"><%-hidden%><label>Periodo<input name="periodo" type="month" required value="<%=month%>"></label><button>Generar cuotas</button></form></section>
+<details class="card"><summary>Cargo extraordinario</summary>
+<form method="post" action="/extraordinarios" class="grid" data-confirm="¿Emitir este cargo?"><%-hidden%>
+<label>Asignar a<select name="socio" required><option value="">Seleccionar</option><option value="todos">Todos los activos</option><%-include('options',{people:people.filter(p=>p.activo)})%></select></label>
+<label>Concepto<input name="concepto" maxlength="150" required></label>
+<label>Monto (MXN)<input name="monto" type="number" min=".01" step=".01" required></label>
+<label>Emisión<input name="fecha" type="date" value="<%=today%>" required></label>
+<label>Vencimiento opcional<input name="vence" type="date"></label><button>Emitir cargo</button></form></details></div>
+<section class="card"><h2>Obligaciones</h2><div class="grid filters">
+<label>Miembro<select data-key="socio"><option value="">Todos</option><%-include('options')%></select></label>
+<label>Tipo<select data-key="tipo"><option value="">Todos</option><option value="CUOTA_MENSUAL">Cuota mensual</option><option value="EXTRAORDINARIO">Extraordinario</option></select></label>
+<label>Periodo o mes de emisión<input type="month" data-key="periodo"></label>
+<label>Estado<select data-key="estado"><option value="">Todos</option><option>PENDIENTE</option><option>PARCIAL</option><option>LIQUIDADO</option></select></label>
+</div><%-include('debts',{admin:true})%></section>

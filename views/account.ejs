@@ -1,0 +1,7 @@
+<div class="between period"><div><h2><%=person.nombre_completo%> · <%=person.numero_socio%></h2><p>Cuota mensual <%=mx(person.cuota_mensual_base)%> MXN</p></div>
+<% if(user.rol==='ADMIN'){ %><a class="btn" href="/pagos?socio=<%=person.id_usuario%>">Registrar pago</a><% } %></div>
+<div class="metrics"><% for(const [key,label] of Object.entries({total:'Total de cargos',abonado:'Total abonado',saldo:'Saldo pendiente'})){ %>
+<div class="card kpi <%=key==='saldo'?'navy':''%>"><%=label%><strong><%=mx(stats[key])%></strong></div><% } %></div>
+<% for(const monthly of [true,false]){ %>
+<section class="card"><h2><%=monthly?'Cuotas mensuales':'Cargos extraordinarios'%></h2><%-include('debts',{admin:false,charges:charges.filter(c=>!!c.periodo_mes===monthly)})%></section>
+<% } %><section class="card"><h2>Pagos y parcialidades</h2><%-include('parts')%></section>

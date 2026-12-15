@@ -1,0 +1,11 @@
+<section class="card controls"><form class="grid" action="/corte">
+<label>Fecha inicial<input type="date" name="inicio" value="<%=start%>" required></label>
+<label>Fecha final<input type="date" name="fin" value="<%=end%>" required></label>
+<button>Calcular corte</button></form></section>
+<div class="between period"><b><%=day(start)%> al <%=day(end)%> · MXN · Mazatlán</b><div class="line controls">
+<a class="btn soft" href="/corte?inicio=<%=start%>&amp;fin=<%=end%>&amp;csv=1"><i data-lucide="download"></i>Exportar CSV</a>
+<button id="print"><i data-lucide="printer"></i>Imprimir / PDF</button></div></div>
+<div class="metrics"><% for(const [key,label] of Object.entries({inicial:'Saldo inicial',ingresos:'Ingresos',egresos:'Egresos',neto:'Flujo neto',final:'Saldo final'})){ %>
+<div class="card kpi <%=key==='final'?'navy':''%>"><%=label%><strong><%=mx(stats[key])%></strong></div><% } %></div>
+<section class="card"><h2>Ingresos por aplicación</h2><%-include('parts')%></section>
+<section class="card"><h2>Detalle de egresos</h2><%-include('out')%></section>

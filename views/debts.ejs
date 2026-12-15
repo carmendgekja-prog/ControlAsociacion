@@ -1,0 +1,7 @@
+<div class="scroll"><table><thead><tr><% if(admin){ %><th>Miembro</th><% } %><th>Concepto</th><th>Emisión</th><th>Vence</th><th>Total</th><th>Abonado</th><th>Saldo</th><th>Estado</th></tr></thead><tbody>
+<% for(const c of charges){ %>
+<tr data-socio="<%=c.id_usuario%>" data-tipo="<%=c.tipo_cargo%>" data-periodo="<%=c.periodo_mes?c.periodo_anio+'-'+String(c.periodo_mes).padStart(2,'0'):c.fecha_emision.slice(0,7)%>" data-estado="<%=c.estatus%>">
+<% if(admin){ %><td><a href="/miembros/<%=c.id_usuario%>"><%=c.nombre_completo%></a><p><%=c.numero_socio%></p></td><% } %>
+<td><%=c.concepto%><p>#<%=c.id_cargo%> · <%=c.periodo_mes?'Mensual':'Extraordinario'%></p></td><td><%=day(c.fecha_emision)%></td><td><%=c.fecha_vencimiento?day(c.fecha_vencimiento):'—'%></td>
+<td><%=mx(c.monto_total)%></td><td><%=mx(c.monto_pagado)%></td><td><%=mx(c.saldo_pendiente)%></td><td><span class="badge <%=c.estatus%>"><%=c.estatus%></span></td></tr>
+<% } %></tbody></table></div>

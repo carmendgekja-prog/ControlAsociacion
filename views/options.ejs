@@ -1,0 +1,1 @@
+<% for(const p of people){ %><option value="<%=p.id_usuario%>" <%=typeof selected!=='undefined'&&selected===p.id_usuario?'selected':''%>><%=p.numero_socio%> · <%=p.nombre_completo%><%=p.activo?'':' (inactivo)'%></option><% } %>

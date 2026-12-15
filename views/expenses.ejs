@@ -1,0 +1,14 @@
+<section class="card" id="nuevo"><h2>Nuevo egreso</h2>
+<form class="grid" action="/egresos" method="post" data-confirm="¿Descontar este egreso del fondo?"><%-hidden%>
+<label>Concepto<input required maxlength="150" name="concepto"></label>
+<label>Categoría<input required maxlength="60" name="categoria" list="categorias"></label>
+<datalist id="categorias"><option>Servicios</option><option>Mantenimiento</option><option>Eventos</option><option>Papelería</option></datalist>
+<label>Monto (MXN)<input type="number" required step=".01" min=".01" name="monto"></label>
+<label>Fecha y hora<input type="datetime-local" step="1" required name="fecha" value="<%=now%>"></label>
+<label>Comprobante opcional<input maxlength="100" name="referencia"></label>
+<button>Registrar egreso</button></form></section>
+<section class="card"><h2>Historial de egresos</h2>
+<div class="grid filters"><label>Buscar<input type="search" placeholder="Concepto, folio o responsable"></label>
+<label>Categoría<select data-key="categoria"><option value="">Todas</option><% for(const cat of new Set(out.map(e=>e.categoria))){ %><option><%=cat%></option><% } %></select></label>
+<label>Mes<input type="month" data-key="periodo"></label></div>
+<%-include('out')%></section>
